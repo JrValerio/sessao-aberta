@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sessão Aberta — streaming de filmes e séries</title>
+
+
+<meta name="description" content="Sessão Aberta: streaming de demonstração com catálogo, curtas e listas no navegador.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<div class="demo-strip">Demonstração — títulos, capas e metadados são fictícios</div>
+
+<header class="site-header" id="siteHeader">
+<div class="header-inner">
+<a href="#/inicio" class="logo" aria-label="Sessão Aberta, início">
+<span class="logo-mark" aria-hidden="true"></span>
+<span>SESSÃO ABERTA</span>
+</a>
+<nav class="nav-links" aria-label="Principal">
+<a href="#/inicio" data-nav="inicio">Início</a>
+<a href="#/explorar" data-nav="explorar">Explorar</a>
+<a href="#/minha-lista" data-nav="minha-lista">Minha lista</a>
+</nav>
+<form class="search" id="headerSearchForm" role="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label for="headerSearch" class="sr-only">Buscar título</label>
+<input id="headerSearch" type="search" placeholder="Buscar títulos" autocomplete="off">
+</form>
+</div>
+</header>
+
+<main id="app">
+
+<!-- INÍCIO -->
+<section class="view" id="view-inicio" aria-label="Início">
+<div class="hero" id="heroBlock">
+<div class="hero-art" id="heroArt"></div>
+<div class="hero-veil"></div>
+<div class="hero-content">
+<span class="badge amber">Em destaque</span>
+<div class="hero-meta" id="heroMeta"></div>
+<h1 id="heroTitle"></h1>
+<p class="syn" id="heroSyn"></p>
+<div class="hero-actions">
+<button class="btn btn-primary" id="heroPlay">Assistir à prévia</button>
+<button class="btn btn-ghost" id="heroDetails">Mais detalhes</button>
+<a class="btn btn-ghost" href="#/titulo/spring">Ver curta completo</a>
+</div>
+</div>
+</div>
+
+<div class="wrap">
+<section class="block" aria-labelledby="moodTitle">
+<div class="section-head">
+<div>
+<h2 id="moodTitle">O que cabe na sua sessão?</h2>
+<p>Escolha como quer passar o tempo. Levamos você ao catálogo já filtrado.</p>
+</div>
+</div>
+<div class="mood-grid" id="moodGrid"></div>
+</section>
+
+<section class="block" aria-labelledby="contTitle" id="contBlock">
+<div class="section-head">
+<div>
+<h2 id="contTitle">Continue assistindo</h2>
+<p id="contSub">Retome exatamente de onde parou.</p>
+</div>
+<div class="arrows"></div>
+</div>
+<div class="rail" id="contRail"></div>
+</section>
+
+<section class="block" aria-labelledby="newTitle">
+<div class="section-head">
+<div>
+<h2 id="newTitle">Novidades</h2>
+<p>Lançamentos desta temporada, com estreias toda semana.</p>
+</div>
+<div class="arrows" data-for="newRail"></div>
+</div>
+<div class="rail" id="newRail"></div>
+</section>
+
+<section class="block" aria-labelledby="brTitle">
+<div class="section-head">
+<div>
+<h2 id="brTitle">Cinema brasileiro</h2>
+<p>Produções nacionais e independentes, do sertão à periferia.</p>
+</div>
+<div class="arrows" data-for="brRail"></div>
+</div>
+<div class="rail" id="brRail"></div>
+</section>
+
+<section class="block" aria-labelledby="shortTitle">
+<div class="section-head">
+<div>
+<h2 id="shortTitle">Curtas para hoje</h2>
+<p>Histórias completas em menos de 25 minutos.</p>
+</div>
+<div class="arrows" data-for="shortRail"></div>
+</div>
+<div class="rail" id="shortRail"></div>
+</section>
+</div>
+</section>
+
+<!-- EXPLORAR -->
+<section class="view" id="view-explorar" aria-label="Explorar">
+<div class="wrap">
+<div class="title-hero" style="grid-template-columns:1fr;padding-bottom:0">
+<div>
+<span class="badge amber">Catálogo completo</span>
+<h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0 6px;font-weight:900">Explorar</h1>
+<p class="helper" style="font-size:.95rem">Encontre o próximo título pelo nome, gênero, formato, duração ou clima.</p>
+</div>
+</div>
+
+<div class="toolbar" style="margin-top:22px">
+<div class="search-big">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label for="exploreSearch" class="sr-only">Buscar por título</label>
+<input id="exploreSearch" type="search" placeholder="Buscar por título — ex.: Maré, Sertão, Último" autocomplete="off">
+</div>
+<p class="helper">A busca filtra enquanto você digita. Os filtros se combinam.</p>
+
+<div class="filter-row" role="group" aria-label="Filtro por gênero">
+<label for="genreSelect">Gênero</label>
+<select id="genreSelect" class="input">
+<option value="">Todos</option>
+<option value="drama">Drama</option>
+<option value="comédia">Comédia</option>
+<option value="suspense">Suspense</option>
+<option value="documentário">Documentário</option>
+<option value="terror">Terror</option>
+<option value="romance">Romance</option>
+<option value="animação">Animação</option>
+</select>
+<label for="formatSelect">Formato</label>
+<select id="formatSelect" class="input">
+<option value="">Todos</option>
+<option value="Filme">Filme</option>
+<option value="Série">Série</option>
+<option value="Documentário">Documentário</option>
+<option value="Curta">Curta</option>
+</select>
+<label for="durSelect">Duração</label>
+<select id="durSelect" class="input">
+<option value="">Qualquer</option>
+<option value="30">Até 30 min</option>
+<option value="60">30–60 min</option>
+<option value="100">60–100 min</option>
+<option value="999">Mais de 100 min</option>
+</select>
+<button class="btn btn-ghost btn-sm" id="clearFilters">Limpar filtros</button>
+</div>
+
+<div class="filter-row" role="group" aria-label="Filtro por clima" id="moodFilters"></div>
+<div class="active-filters" id="activeFilters" aria-live="polite"></div>
+<p class="count" id="resultCount" aria-live="polite" style="margin:6px 0 16px"></p>
+</div>
+
+<div class="grid" id="exploreGrid"></div>
+<div class="empty" id="emptyState" hidden>
+<div class="art" aria-hidden="true"></div>
+<h3>Nenhum título com esses critérios</h3>
+<p>Tente remover um filtro, mudar o clima escolhido ou buscar por uma palavra mais curta.</p>
+<div style="margin-top:16px"><button class="btn btn-primary btn-sm" id="emptyClear">Limpar filtros</button></div>
+</div>
+</div>
+</section>
+
+<!-- TÍTULO -->
+<section class="view" id="view-titulo" aria-label="Página do título">
+<div class="wrap" id="titleWrap"></div>
+</section>
+
+<!-- MINHA LISTA -->
+<section class="view" id="view-minha-lista" aria-label="Minha lista">
+<div class="wrap">
+<div style="padding-top:36px">
+<span class="badge amber">Sem cadastro</span>
+<h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0 6px;font-weight:900">Minha lista</h1>
+<p class="helper" style="font-size:.95rem">Seus salvos e títulos em andamento, guardados neste navegador.</p>
+</div>
+<div class="stats-row" style="margin-top:22px">
+<div class="stat"><b id="statSaved">0</b><small>títulos salvos</small></div>
+<div class="stat"><b id="statProg">0</b><small>em andamento</small></div>
+<div class="stat"><b id="statMin">0 min</b><small>assistidos no total</small></div>
+</div>
+<div class="privacy">
+<span aria-hidden="true">●</span>
+<div><b>Seus dados ficam apenas neste navegador.</b> Não há cadastro, login ou servidor: a lista e o progresso são salvos no armazenamento local e podem ser apagados ao limpar os dados do navegador.</div>
+</div>
+<div class="tabs-row" role="tablist" aria-label="Abas da minha lista">
+<button class="tab" role="tab" id="tabSaved" aria-selected="true" aria-controls="panelSaved" data-tab="saved">Salvos</button>
+<button class="tab" role="tab" id="tabProg" aria-selected="false" aria-controls="panelProg" data-tab="prog">Em andamento</button>
+</div>
+<div role="tabpanel" id="panelSaved"></div>
+<div role="tabpanel" id="panelProg" hidden></div>
+</div>
+</section>
+
+</main>
+
+<!-- PLAYER -->
+<dialog id="player" class="watch" aria-labelledby="playerTitle">
+<div class="watch-inner">
+<header class="watch-header">
+<div><h2 id="playerTitle"></h2><p id="playerSub"></p><p id="playerNotice"></p></div>
+<button class="btn btn-ghost btn-sm" type="button" id="btnClose" autofocus>Fechar</button>
+</header>
+<video id="media" playsinline controls preload="none" aria-label="Reprodutor de vídeo"></video>
+<div class="watch-footer">
+<p id="mediaStatus" role="status"></p>
+<button class="btn btn-primary btn-sm" type="button" id="nextEpBtn" hidden>Próximo episódio</button>
+</div>
+</div>
+</dialog>
+
+<!-- Trailer modal -->
+<dialog id="trailerDlg" aria-labelledby="trailerTitle">
+<div class="dlg-body">
+<h2 id="trailerTitle">Trailer</h2>
+<video class="preview-video" id="trailerVideo" playsinline controls preload="none" aria-label="Vídeo da prévia"></video>
+<p class="trailer-note">Clique em reproduzir para ver a prévia.</p>
+<div class="dlg-foot"><button class="btn btn-ghost btn-sm" data-close>Fechar</button></div>
+</div>
+</dialog>
+
+<footer class="site-footer">
+<div class="wrap">
+<p><b>Sessão Aberta</b> é um site fictício de demonstração, criado como peça de portfólio. O catálogo principal contém títulos fictícios. Spring é um curta real, identificado separadamente.</p>
+<p>Os títulos fictícios têm vinhetas originais de 24 segundos. As séries reutilizam uma vinheta por série para testar a troca de episódios.</p>
+<p><a href="#/titulo/spring">Spring</a>, direção de Andy Goralczyk. © Blender Foundation · <a href="https://studio.blender.org/projects/spring/pages/about/">fonte e créditos</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cópia recomprimida para a web, com uma prévia em trecho separado.</p>
+<p>Seus dados de progresso e lista ficam somente no seu navegador.</p>
+</div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+
+</body>
+</html>
